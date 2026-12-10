@@ -300,6 +300,7 @@ footer {
     }
 }
 
+<<<<<<< Updated upstream
 /* =====================================
    EXPENSE HISTORY
 ===================================== */
@@ -518,4 +519,40 @@ footer {
     .approval-actions button {
         padding: 9px 15px;
     }
+=======
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fa;
+    padding: 30px;
+}
+
+h1 {
+    color: #1e293b;
+}
+
+.expense-card {
+    background: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 10px;
+    color: white;
+    background: #16a34a;
+}
+
+button:last-of-type {
+    background: #dc2626;
+}
+
+button:hover {
+    opacity: 0.85;
+>>>>>>> Stashed changes
 }
