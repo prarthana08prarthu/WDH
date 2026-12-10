@@ -1,12 +1,17 @@
 
 const STORAGE_KEY = "expenses";
 
-// Get all expenses
+// Get all saved expenses
 function getExpenses() {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch (error) {
+        console.error("Error loading expenses:", error);
+        return [];
+    }
 }
 
-// Save all expenses
+// Save expenses in LocalStorage
 function saveExpenses(expenses) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses));
 }
@@ -15,11 +20,16 @@ function saveExpenses(expenses) {
 function addExpense(expense) {
     const expenses = getExpenses();
 
-    expense.id = Date.now();
-    expense.status = "Pending";
+    const newExpense = {
+        ...expense,
+        id: Date.now(),
+        status: "Pending"
+    };
 
-    expenses.push(expense);
+    expenses.push(newExpense);
     saveExpenses(expenses);
+
+    return newExpense;
 }
 
 // Update expense status
@@ -27,11 +37,26 @@ function updateExpenseStatus(id, status) {
     const expenses = getExpenses();
 
     const updatedExpenses = expenses.map(expense => {
-        if (expense.id === id) {
-            return { ...expense, status: status };
+        if (String(expense.id) === String(id)) {
+            return {
+                ...expense,
+                status: status
+            };
         }
+
         return expense;
     });
+
+    saveExpenses(updatedExpenses);
+}
+
+// Delete an expense
+function deleteExpense(id) {
+    const expenses = getExpenses();
+
+    const updatedExpenses = expenses.filter(
+        expense => String(expense.id) !== String(id)
+    );
 
     saveExpenses(updatedExpenses);
 }

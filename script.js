@@ -1,31 +1,79 @@
-// Get expenses saved in LocalStorage
-const expenses = JSON.parse(localStorage.getItem("expenses")) || [];
 
-// Calculate total amount
-const total = expenses.reduce((sum, expense) => {
-    return sum + Number(expense.amount || 0);
-}, 0);
 
-// Calculate request counts
-const pending = expenses.filter(e => e.status === "Pending").length;
-const approved = expenses.filter(e => e.status === "Approved").length;
-const rejected = expenses.filter(e => e.status === "Rejected").length;
+// Get expenses from LocalStorage
+function getDashboardExpenses() {
+    try {
+        return JSON.parse(localStorage.getItem("expenses")) || [];
+    } catch (error) {
+        console.error("Unable to load expenses:", error);
+        return [];
+    }
+}
 
-// Display dashboard values
-document.getElementById("totalExpenses").textContent =
-    "₹" + total.toLocaleString("en-IN");
+// Display dashboard information
+function updateDashboard() {
 
-document.getElementById("pendingCount").textContent = pending;
-document.getElementById("approvedCount").textContent = approved;
-document.getElementById("rejectedCount").textContent = rejected;
+    const expenses = getDashboardExpenses();
 
-// Display recent expenses
-const recentExpenses = document.getElementById("recentExpenses");
+    // Calculate total expense amount
+    const total = expenses.reduce((sum, expense) => {
+        return sum + Number(expense.amount || 0);
+    }, 0);
 
-if (expenses.length > 0) {
+    // Calculate request counts
+    const pending = expenses.filter(
+        e => (e.status || "Pending") === "Pending"
+    ).length;
+
+    const approved = expenses.filter(
+        e => e.status === "Approved"
+    ).length;
+
+    const rejected = expenses.filter(
+        e => e.status === "Rejected"
+    ).length;
+
+    // Display dashboard statistics
+    const totalElement = document.getElementById("totalExpenses");
+    const pendingElement = document.getElementById("pendingCount");
+    const approvedElement = document.getElementById("approvedCount");
+    const rejectedElement = document.getElementById("rejectedCount");
+
+    if (totalElement) {
+        totalElement.textContent =
+            "₹" + total.toLocaleString("en-IN");
+    }
+
+    if (pendingElement) {
+        pendingElement.textContent = pending;
+    }
+
+    if (approvedElement) {
+        approvedElement.textContent = approved;
+    }
+
+    if (rejectedElement) {
+        rejectedElement.textContent = rejected;
+    }
+
+    // Display recent expenses
+    const recentExpenses = document.getElementById("recentExpenses");
+
+    if (!recentExpenses) return;
+
     recentExpenses.innerHTML = "";
 
+    if (expenses.length === 0) {
+        recentExpenses.innerHTML = `
+            <tr>
+                <td colspan="4">No expenses found.</td>
+            </tr>
+        `;
+        return;
+    }
+
     expenses.slice(-5).reverse().forEach(expense => {
+
         const row = document.createElement("tr");
 
         const values = [
@@ -44,3 +92,6 @@ if (expenses.length > 0) {
         recentExpenses.appendChild(row);
     });
 }
+
+// Run dashboard when page loads
+updateDashboard();

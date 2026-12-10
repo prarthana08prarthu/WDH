@@ -299,3 +299,223 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+/* =====================================
+   EXPENSE HISTORY
+===================================== */
+
+.expense-history {
+    background: #ffffff;
+    padding: 28px;
+    margin: 25px 0;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.expense-history h2 {
+    color: #1e293b;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.expense-history p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+/* Status Filter Buttons */
+
+.status-filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.status-filters button {
+    padding: 10px 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.status-filters button:hover,
+.status-filters button.active {
+    background: #4f46e5;
+    color: #ffffff;
+    border-color: #4f46e5;
+}
+
+/* =====================================
+   MANAGER APPROVAL PANEL
+===================================== */
+
+.manager-panel {
+    background: #f8fafc;
+    padding: 30px;
+    margin: 25px 0;
+    border-radius: 16px;
+}
+
+.manager-panel h2 {
+    color: #1e293b;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.manager-panel .panel-subtitle {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.manager-panel h3 {
+    color: #334155;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+/* Expense Cards */
+
+.expense-card {
+    background: #ffffff;
+    padding: 22px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    transition: 0.3s ease;
+}
+
+.expense-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.expense-card h4 {
+    color: #1e293b;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.expense-card p {
+    color: #475569;
+    font-size: 14px;
+    margin: 10px 0;
+    line-height: 1.5;
+}
+
+.expense-card strong {
+    color: #334155;
+}
+
+/* Status Labels */
+
+.status {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status.approved {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status.rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Approve and Reject Buttons */
+
+.approval-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.approval-actions button {
+    padding: 11px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.approve-btn {
+    background: #16a34a;
+    color: #ffffff;
+}
+
+.approve-btn:hover {
+    background: #15803d;
+}
+
+.reject-btn {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.reject-btn:hover {
+    background: #b91c1c;
+}
+
+/* Decision Message */
+
+.decision-message {
+    color: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    margin-top: 15px;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 600px) {
+
+    .expense-history,
+    .manager-panel {
+        padding: 16px;
+    }
+
+    .manager-panel h2,
+    .expense-history h2 {
+        font-size: 21px;
+    }
+
+    .expense-card {
+        padding: 16px;
+    }
+
+    .status-filters {
+        gap: 8px;
+    }
+
+    .status-filters button {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .approval-actions button {
+        padding: 9px 15px;
+    }
+}

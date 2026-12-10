@@ -1,13 +1,18 @@
 
 const expenseList = document.getElementById("expenseList");
 
+// Display all expense requests
 function displayExpenses() {
     const expenses = getExpenses();
 
     expenseList.innerHTML = "";
 
-    if (expenses.length === 0) {
-        expenseList.innerHTML = "<p>No expense requests found.</p>";
+    if (!expenses || expenses.length === 0) {
+        expenseList.innerHTML = `
+            <p class="decision-message">
+                No expense requests found.
+            </p>
+        `;
         return;
     }
 
@@ -15,26 +20,57 @@ function displayExpenses() {
         const card = document.createElement("div");
         card.className = "expense-card";
 
+        const status = expense.status || "Pending";
+        const statusClass = status.toLowerCase();
+
         card.innerHTML = `
-            <h3>${escapeHTML(expense.title)}</h3>
-            <p>Employee: ${escapeHTML(expense.employee)}</p>
-            <p>Category: ${escapeHTML(expense.category)}</p>
-            <p>Amount: ₹${Number(expense.amount).toLocaleString("en-IN")}</p>
-            <p>Date: ${escapeHTML(expense.date)}</p>
-            <p>Status: <strong>${escapeHTML(expense.status)}</strong></p>
+            <h4>${escapeHTML(expense.title || "Expense Request")}</h4>
+
+            <p><strong>Employee:</strong>
+                ${escapeHTML(expense.employee || "Not provided")}
+            </p>
+
+            <p><strong>Category:</strong>
+                ${escapeHTML(expense.category || "Other")}
+            </p>
+
+            <p><strong>Amount:</strong>
+                ₹${Number(expense.amount || 0).toLocaleString("en-IN")}
+            </p>
+
+            <p><strong>Date:</strong>
+                ${escapeHTML(expense.date || "Not provided")}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                <span class="status ${statusClass}">
+                    ${escapeHTML(status)}
+                </span>
+            </p>
 
             ${
-                expense.status === "Pending"
+                status === "Pending"
                 ? `
-                    <button onclick="approveExpense(${expense.id})">
-                        Approve
-                    </button>
+                    <div class="approval-actions">
+                        <button
+                            class="approve-btn"
+                            onclick="approveExpense(${Number(expense.id)})">
+                            Approve
+                        </button>
 
-                    <button onclick="rejectExpense(${expense.id})">
-                        Reject
-                    </button>
+                        <button
+                            class="reject-btn"
+                            onclick="rejectExpense(${Number(expense.id)})">
+                            Reject
+                        </button>
+                    </div>
                 `
-                : "<p>Decision already submitted.</p>"
+                : `
+                    <p class="decision-message">
+                        Decision already submitted.
+                    </p>
+                `
             }
         `;
 
@@ -42,6 +78,7 @@ function displayExpenses() {
     });
 }
 
+// Protect displayed text from HTML injection
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
         "&": "&amp;",
@@ -52,7 +89,14 @@ function escapeHTML(value) {
     })[char]);
 }
 
+// Approve an expense
 function approveExpense(id) {
+    const confirmApproval = confirm(
+        "Are you sure you want to approve this expense?"
+    );
+
+    if (!confirmApproval) return;
+
     updateExpenseStatus(id, "Approved");
 
     alert("Expense approved successfully!");
@@ -60,13 +104,20 @@ function approveExpense(id) {
     displayExpenses();
 }
 
+// Reject an expense
 function rejectExpense(id) {
+    const confirmRejection = confirm(
+        "Are you sure you want to reject this expense?"
+    );
+
+    if (!confirmRejection) return;
+
     updateExpenseStatus(id, "Rejected");
 
-    alert("Expense rejected!");
+    alert("Expense rejected successfully!");
 
     displayExpenses();
 }
 
-// Display expenses when page loads
+// Display requests when the page loads
 displayExpenses();
