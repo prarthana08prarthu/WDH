@@ -140,14 +140,15 @@ form.addEventListener("submit", function(event) {
     // Collect expense details
 
     const expenseData = {
-        employeeName: employeeName.value.trim(),
-        expenseTitle: expenseTitle.value.trim(),
-        category: category.value,
-        amount: Number(amount.value),
-        date: date.value,
-        description: description.value.trim()
-    };
+    employee: employeeName.value.trim(),
+    title: expenseTitle.value.trim(),
+    category: category.value,
+    amount: Number(amount.value),
+    date: date.value,
+    description: description.value.trim()
+};
 
+addExpense(expenseData);
     console.log("Expense Details:", expenseData);
 
     // Show success notification

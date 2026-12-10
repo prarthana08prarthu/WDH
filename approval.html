@@ -4,20 +4,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Manager Approval | ExpenseFlow</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <!-- Allow only managers -->
+    <script src="manager.js"></script>
 </head>
+
 <body>
 
-    <h1>Manager Approval Panel</h1>
-    <p>Review employee reimbursement requests</p>
+    <div class="main-content">
 
-    <h2>Expense Requests</h2>
+        <h1>Manager Approval Panel</h1>
 
-    <div id="expenseList"></div>
+        <p>Welcome, Manager! Review employee reimbursement requests.</p>
 
+        <nav>
+            <a href="manager.html">Dashboard</a>
+            <a href="history.html">Expense History</a>
+            <a href="approval.html">Approvals</a>
+        </nav>
+
+        <h2>Expense Requests</h2>
+
+        <div id="expenseList"></div>
+
+        <button onclick="logout()">Logout</button>
+
+    </div>
+
+    <!-- Shared expense storage -->
     <script src="storage.js"></script>
+
+    <!-- Approval functionality -->
     <script src="approval.js"></script>
+
+    <script>
+        function logout() {
+            sessionStorage.clear();
+            window.location.href = "login.html";
+        }
+    </script>
 
 </body>
 </html>

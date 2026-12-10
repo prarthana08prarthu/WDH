@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ExpenseFlow | Manager Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Load JavaScript files -->
+    <script src="storage.js" defer></script>
+    <script src="manager.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>ExpenseFlow</h2>
+        <p class="subtitle">MANAGER PORTAL</p>
+
+        <a href="manager.html" class="active">📊 Dashboard</a>
+        <a href="history.html">📋 Expense History</a>
+        <a href="approval.html">✔ Approvals</a>
+
+        <div class="sidebar-bottom">
+            <p>Expense Management System</p>
+            <small>Version 1.0</small>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <header>
+            <div>
+                <h1>Manager Dashboard</h1>
+                <p>Welcome, Manager! Review employee reimbursement requests.</p>
+            </div>
+
+            <div class="profile">
+                <span>👤</span>
+                <div>
+                    <strong>Manager</strong>
+                    <small>Manager Portal</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- Welcome Section -->
+        <section class="welcome">
+            <div>
+                <h2>Manage Employee Expenses</h2>
+                <p>Review, approve and reject reimbursement requests.</p>
+            </div>
+
+            <a href="approval.html" class="primary-btn">
+                Review Requests
+            </a>
+        </section>
+
+        <!-- Manager Statistics -->
+        <h2 class="section-title">Manager Actions</h2>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon orange">⏳</div>
+                <p>Pending Requests</p>
+                <h2 id="pendingCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✔</div>
+                <p>Approved Expenses</p>
+                <h2 id="approvedCount">0</h2>
+            </div>
+
+        </section>
+
+        <!-- Expense Management -->
+        <section class="bottom-section">
+            <div class="panel">
+
+                <h3>Expense Management</h3>
+
+                <p class="muted">
+                    View employee expense records and manage reimbursement requests.
+                </p>
+
+                <a href="history.html" class="view-link">
+                    View Expense History →
+                </a>
+
+                <br><br>
+
+                <a href="approval.html" class="primary-btn">
+                    Open Approval Panel
+                </a>
+
+            </div>
+        </section>
+
+        <!-- Logout -->
+        <button onclick="logout()">Logout</button>
+
+        <footer>
+            © 2026 ExpenseFlow | Manager Portal
+        </footer>
+
+    </div>
+
+    <script>
+        function logout() {
+            sessionStorage.clear();
+            window.location.href = "login.html";
+        }
+    </script>
+
+</body>
+</html>

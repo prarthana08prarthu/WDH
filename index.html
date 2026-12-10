@@ -1,12 +1,24 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ExpenseFlow | Reimbursement Dashboard</title>
+    <title>ExpenseFlow | Employee Dashboard</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+
+    <!-- Employee access protection -->
+    <script>
+        const userRole = sessionStorage.getItem("role");
+
+        if (userRole !== "employee") {
+            alert("Access Denied! Please login as an employee.");
+            window.location.href = "login.html";
+        }
+    </script>
 </head>
+
 <body>
 
 <div class="sidebar">
@@ -16,7 +28,6 @@
     <a href="#" class="active">📊 Dashboard</a>
     <a href="submit.html">➕ Submit Expense</a>
     <a href="history.html">📋 Expense History</a>
-    <a href="approval.html">✔ Approvals</a>
 
     <div class="sidebar-bottom">
         <p>Expense Management System</p>
@@ -31,12 +42,15 @@
             <h1>Dashboard</h1>
             <p>Welcome back! Here's your expense overview.</p>
         </div>
+
         <div class="profile">
             <span>👤</span>
             <div>
-                <strong>Employee</strong>
+                <strong id="employeeName">Employee</strong>
                 <small>Employee Portal</small>
             </div>
+
+            <button onclick="logout()">Logout</button>
         </div>
     </header>
 
@@ -45,6 +59,7 @@
             <h2>Manage Your Expenses Easily</h2>
             <p>Submit, monitor and track your business expenses in one place.</p>
         </div>
+
         <a href="submit.html" class="primary-btn">+ Submit New Expense</a>
     </section>
 
@@ -105,14 +120,15 @@
                 </table>
             </div>
 
-            <a href="history.html" class="view-link">View All Expenses →</a>
+            <a href="history.html" class="view-link">
+                View All Expenses →
+            </a>
         </div>
 
         <div class="panel quick-panel">
             <h3>Quick Actions</h3>
             <a href="submit.html">➕ Submit an Expense</a>
             <a href="history.html">📋 View Expense History</a>
-            <a href="approval.html">✔ Manage Approvals</a>
         </div>
 
     </section>
@@ -122,6 +138,19 @@
     </footer>
 
 </div>
+
+<script>
+    function logout() {
+        sessionStorage.clear();
+        window.location.href = "login.html";
+    }
+
+    const username = sessionStorage.getItem("username");
+
+    if (username) {
+        document.getElementById("employeeName").textContent = username;
+    }
+</script>
 
 <script type="module">
     import { supabase } from './supabase.js';

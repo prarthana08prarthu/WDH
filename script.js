@@ -1,5 +1,4 @@
 
-
 // Get expenses from LocalStorage
 function getDashboardExpenses() {
     try {
@@ -10,7 +9,7 @@ function getDashboardExpenses() {
     }
 }
 
-// Display dashboard information
+// Update dashboard details
 function updateDashboard() {
 
     const expenses = getDashboardExpenses();
@@ -20,17 +19,17 @@ function updateDashboard() {
         return sum + Number(expense.amount || 0);
     }, 0);
 
-    // Calculate request counts
+    // Count expense statuses
     const pending = expenses.filter(
-        e => (e.status || "Pending") === "Pending"
+        expense => (expense.status || "Pending") === "Pending"
     ).length;
 
     const approved = expenses.filter(
-        e => e.status === "Approved"
+        expense => expense.status === "Approved"
     ).length;
 
     const rejected = expenses.filter(
-        e => e.status === "Rejected"
+        expense => expense.status === "Rejected"
     ).length;
 
     // Display dashboard statistics
@@ -66,7 +65,9 @@ function updateDashboard() {
     if (expenses.length === 0) {
         recentExpenses.innerHTML = `
             <tr>
-                <td colspan="4">No expenses found.</td>
+                <td colspan="4" class="empty">
+                    No expenses submitted yet.
+                </td>
             </tr>
         `;
         return;
