@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpenseFlow Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .login-box {
+            background: white;
+            padding: 30px;
+            width: 320px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        h2 { text-align: center; color: #2563eb; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <h2>ExpenseFlow</h2>
+    <h3>Employee / Admin Login</h3>
+
+    <input type="text" id="name"
+        placeholder="Employee Name (for registration)">
+
+    <input type="email" id="email"
+        placeholder="Email Address">
+
+    <input type="password" id="password"
+        placeholder="Password">
+
+    <button id="signupBtn">Create Account</button>
+    <button id="loginBtn">Login</button>
+
+    <p id="message"></p>
+</div>
+
+<script type="module" src="./login.js"></script>
+
+</body>
+</html>

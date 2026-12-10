@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Expense History</title>
+    <title>Expense History | ExpenseFlow</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -14,7 +14,7 @@
     <div class="history-container">
 
         <h1>Expense History</h1>
-        <p>View and track your reimbursement requests.</p>
+        <p>View and track all team reimbursement requests.</p>
 
         <!-- Search and Filter -->
         <div class="filters">
@@ -51,16 +51,25 @@
                 </thead>
 
                 <tbody id="expenseTable">
+
+                    <tr>
+                        <td colspan="6" style="text-align:center;">
+                            Loading team expenses...
+                        </td>
+                    </tr>
+
                 </tbody>
 
             </table>
 
         </div>
 
+        <p id="historyMessage" style="text-align:center; margin-top:15px;"></p>
+
     </div>
 
-    <script src="storage.js"></script>
-    <script src="history.js"></script>
+    <!-- Supabase-connected history JavaScript -->
+    <script type="module" src="history.js"></script>
 
 </body>
 </html>
