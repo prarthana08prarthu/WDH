@@ -1,0 +1,582 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpenseFlow | Submit Expense</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f4f5fb;
+            color: #20243a;
+        }
+
+        .navbar {
+            height: 75px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            border-bottom: 1px solid #eeeef4;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 21px;
+            font-weight: 800;
+            color: #28244c;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, #6755df, #9b65ef);
+            color: white;
+            padding: 10px;
+            border-radius: 12px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #77778b;
+            font-size: 13px;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #eeeaff;
+            color: #6855d8;
+            font-weight: 800;
+        }
+
+        .main {
+            max-width: 1200px;
+            margin: 45px auto;
+            padding: 0 25px;
+        }
+
+        .breadcrumb {
+            color: #9999ac;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb span {
+            color: #6755df;
+            font-weight: 700;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-size: 32px;
+            color: #24243d;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #85859a;
+            font-size: 14px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1.65fr 0.85fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .form-card, .preview-card {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 8px 35px rgba(36, 35, 75, 0.05);
+            border: 1px solid #ededf5;
+        }
+
+        .card-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 27px;
+        }
+
+        .card-heading h2 {
+            font-size: 19px;
+        }
+
+        .required {
+            font-size: 11px;
+            color: #9999aa;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #9696aa;
+            margin: 25px 0 17px;
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
+            color: #42425b;
+        }
+
+        .input-box {
+            position: relative;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #e5e5ee;
+            border-radius: 9px;
+            outline: none;
+            background: #fafaff;
+            font-size: 14px;
+            color: #292941;
+            transition: 0.25s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #8067e8;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(128, 103, 232, 0.10);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #b2b2c1;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 115px;
+        }
+
+        .field-error {
+            color: #e34e68;
+            font-size: 11px;
+            margin-top: 6px;
+            display: block;
+            min-height: 14px;
+        }
+
+        .char-count {
+            text-align: right;
+            color: #9999aa;
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            background: linear-gradient(110deg, #6855df, #9164e9);
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 6px 15px rgba(104, 85, 223, 0.22);
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 22px rgba(104, 85, 223, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.99);
+        }
+
+        .secure-note {
+            text-align: center;
+            margin-top: 15px;
+            color: #a0a0b0;
+            font-size: 11px;
+        }
+
+        /* Preview card */
+
+        .preview-card {
+            background: linear-gradient(145deg, #29254f, #493b83);
+            color: white;
+            position: sticky;
+            top: 25px;
+            overflow: hidden;
+        }
+
+        .preview-card::after {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            top: -90px;
+            right: -70px;
+        }
+
+        .preview-label {
+            color: #c3b9f2;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .preview-card h2 {
+            font-size: 20px;
+            margin-top: 10px;
+        }
+
+        .amount-label {
+            margin-top: 35px;
+            font-size: 12px;
+            color: #c3b9f2;
+        }
+
+        .amount {
+            font-size: 32px;
+            font-weight: 800;
+            margin-top: 7px;
+            overflow-wrap: anywhere;
+        }
+
+        .preview-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.17);
+            margin: 25px 0;
+        }
+
+        .preview-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .preview-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+        }
+
+        .preview-info small {
+            display: block;
+            color: #c3b9f2;
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+
+        .preview-info strong {
+            font-size: 13px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            background: rgba(255,255,255,0.14);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            color: #e1dafa;
+        }
+
+        .preview-bottom {
+            margin-top: 35px;
+            padding: 16px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.09);
+            font-size: 12px;
+            line-height: 1.7;
+            color: #e0dbf7;
+        }
+
+        .toast {
+            position: fixed;
+            top: 90px;
+            right: 25px;
+            background: #168b65;
+            color: white;
+            padding: 16px 22px;
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            display: none;
+            z-index: 10;
+            font-size: 14px;
+        }
+
+        .toast.show {
+            display: block;
+            animation: slideIn 0.35s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media(max-width: 850px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .preview-card {
+                position: static;
+            }
+        }
+
+        @media(max-width: 550px) {
+            .main {
+                margin: 25px auto;
+                padding: 0 15px;
+            }
+
+            .navbar {
+                padding: 0 18px;
+            }
+
+            .heading h1 {
+                font-size: 26px;
+            }
+
+            .form-card, .preview-card {
+                padding: 21px;
+            }
+
+            .two-columns {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">₹</div>
+            ExpenseFlow
+        </div>
+
+        <div class="nav-right">
+            <span>Employee Portal</span>
+            <div class="avatar">E</div>
+        </div>
+    </nav>
+
+    <main class="main">
+
+        <div class="breadcrumb">
+            Dashboard / Expenses / <span>Submit Expense</span>
+        </div>
+
+        <div class="heading">
+            <h1>Submit an Expense 👋</h1>
+            <p>Record your business expenses and request reimbursement.</p>
+        </div>
+
+        <div class="layout">
+
+            <!-- Expense Form -->
+
+            <div class="form-card">
+
+                <div class="card-heading">
+                    <h2>Expense Details</h2>
+                    <span class="required">* Required fields</span>
+                </div>
+
+                <form id="expenseForm" novalidate>
+
+                    <div class="section-title">01 — Employee Information</div>
+
+                    <div class="form-group">
+                        <label for="employeeName">Employee Name *</label>
+                        <input type="text" id="employeeName"
+                            placeholder="Enter your full name">
+                        <span class="field-error" id="employeeError"></span>
+                    </div>
+
+                    <div class="section-title">02 — Expense Information</div>
+
+                    <div class="form-group">
+                        <label for="expenseTitle">Expense Title *</label>
+                        <input type="text" id="expenseTitle"
+                            placeholder="e.g. Client meeting travel">
+                        <span class="field-error" id="titleError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Expense Category *</label>
+                        <select id="category">
+                            <option value="">Choose a category</option>
+                            <option value="Travel">🚕 Travel</option>
+                            <option value="Food">🍔 Food & Dining</option>
+                            <option value="Accommodation">🏨 Accommodation</option>
+                            <option value="Office Supplies">📦 Office Supplies</option>
+                            <option value="Entertainment">🎟️ Entertainment</option>
+                            <option value="Other">📋 Other</option>
+                        </select>
+                        <span class="field-error" id="categoryError"></span>
+                    </div>
+
+                    <div class="two-columns">
+
+                        <div class="form-group">
+                            <label for="amount">Amount (₹) *</label>
+                            <input type="number" id="amount"
+                                placeholder="0.00" min="0.01" step="0.01">
+                            <span class="field-error" id="amountError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date">Expense Date *</label>
+                            <input type="date" id="date">
+                            <span class="field-error" id="dateError"></span>
+                        </div>
+
+                    </div>
+
+                    <div class="section-title">03 — Additional Information</div>
+
+                    <div class="form-group">
+                        <label for="description">Expense Description *</label>
+                        <textarea id="description" maxlength="300"
+                            placeholder="Explain the purpose of this expense..."></textarea>
+                        <div class="char-count">
+                            <span id="charCount">0</span>/300 characters
+                        </div>
+                        <span class="field-error" id="descriptionError"></span>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Submit Expense →
+                    </button>
+
+                    <div class="secure-note">
+                        🔒 Your expense information is securely handled.
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- Live Preview -->
+
+            <aside class="preview-card">
+
+                <div class="preview-label">Live Preview</div>
+                <h2>Your Expense Summary</h2>
+
+                <div class="amount-label">Total Expense Amount</div>
+                <div class="amount" id="previewAmount">₹0.00</div>
+
+                <div class="preview-divider"></div>
+
+                <div class="preview-item">
+                    <div class="preview-icon">👤</div>
+                    <div class="preview-info">
+                        <small>Employee</small>
+                        <strong id="previewName">Your name</strong>
+                    </div>
+                </div>
+
+                <div class="preview-item">
+                    <div class="preview-icon">📝</div>
+                    <div class="preview-info">
+                        <small>Expense Title</small>
+                        <strong id="previewTitle">Not entered yet</strong>
+                    </div>
+                </div>
+
+                <div class="preview-item">
+                    <div class="preview-icon" id="previewCategoryIcon">📁</div>
+                    <div class="preview-info">
+                        <small>Category</small>
+                        <strong id="previewCategory">Not selected</strong>
+                    </div>
+                </div>
+
+                <div class="preview-item">
+                    <div class="preview-icon">📅</div>
+                    <div class="preview-info">
+                        <small>Expense Date</small>
+                        <strong id="previewDate">Not selected</strong>
+                    </div>
+                </div>
+
+                <div class="preview-divider"></div>
+
+                <span class="status">● Pending Submission</span>
+
+                <div class="preview-bottom">
+                    💡 <strong>Quick Tip</strong><br>
+                    Make sure your expense details are accurate before submitting your reimbursement request.
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <div class="toast" id="toast">
+        ✓ Expense submitted successfully!
+    </div>
+
+    <script src="submit.js"></script>
+
+</body>
+</html>
