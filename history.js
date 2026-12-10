@@ -1,7 +1,7 @@
 
 import { supabase } from './supabase.js';
 
-// Store all expenses fetched from Supabase
+// Store all expenses
 let allExpenses = [];
 
 // Get HTML elements
@@ -10,7 +10,9 @@ const searchInput = document.getElementById("searchInput");
 const statusFilter = document.getElementById("statusFilter");
 const historyMessage = document.getElementById("historyMessage");
 
-// Load all team expenses from Supabase
+
+// LOAD EXPENSES FROM SUPABASE
+
 async function loadExpenses() {
 
     table.innerHTML = `
@@ -21,29 +23,22 @@ async function loadExpenses() {
         </tr>
     `;
 
-    const { data: { session }, error: sessionError } =
-        await supabase.auth.getSession();
-
-    if (sessionError || !session) {
-        table.innerHTML = `
-            <tr>
-                <td colspan="6">Please log in to view expenses.</td>
-            </tr>
-        `;
-        return;
-    }
+    historyMessage.textContent = "";
 
     const { data, error } = await supabase
-        .from('expenses')
-        .select('*')
-        .order('created_at', { ascending: false });
+        .from("expenses")
+        .select("*")
+        .order("created_at", { ascending: false });
 
     if (error) {
-        console.error("Error fetching expenses:", error.message);
+
+        console.error("Error fetching expenses:", error);
 
         table.innerHTML = `
             <tr>
-                <td colspan="6">Unable to load expenses.</td>
+                <td colspan="6" style="text-align:center;">
+                    Unable to load expenses.
+                </td>
             </tr>
         `;
 
@@ -56,7 +51,9 @@ async function loadExpenses() {
     displayExpenses();
 }
 
-// Display expenses in the table
+
+// DISPLAY EXPENSES
+
 function displayExpenses() {
 
     const search = searchInput.value.trim().toLowerCase();
@@ -64,16 +61,17 @@ function displayExpenses() {
 
     table.innerHTML = "";
 
-    // Search and filter expenses
+    // Search and filter
     const filteredExpenses = allExpenses.filter(expense => {
 
         const employee = expense.employee_name || "Unknown";
-
         const title = expense.title || "";
+        const category = expense.category || "";
 
         const matchesSearch =
             employee.toLowerCase().includes(search) ||
-            title.toLowerCase().includes(search);
+            title.toLowerCase().includes(search) ||
+            category.toLowerCase().includes(search);
 
         const matchesStatus =
             status === "All" || expense.status === status;
@@ -81,13 +79,15 @@ function displayExpenses() {
         return matchesSearch && matchesStatus;
     });
 
-    // Show message if no expenses exist
+
+    // No expenses found
     if (filteredExpenses.length === 0) {
 
         const row = document.createElement("tr");
         const cell = document.createElement("td");
 
         cell.colSpan = 6;
+        cell.style.textAlign = "center";
         cell.textContent = "No expenses found.";
 
         row.appendChild(cell);
@@ -96,46 +96,68 @@ function displayExpenses() {
         return;
     }
 
-    // Display each expense
+
+    // Create table rows
     filteredExpenses.forEach(expense => {
 
         const row = document.createElement("tr");
 
+        // Employee
         const employeeCell = document.createElement("td");
         employeeCell.textContent =
             expense.employee_name || "Unknown";
 
+        // Expense title
         const titleCell = document.createElement("td");
         titleCell.textContent = expense.title || "-";
 
+        // Category
         const categoryCell = document.createElement("td");
         categoryCell.textContent = expense.category || "-";
 
+        // Amount
         const amountCell = document.createElement("td");
-        amountCell.textContent =
-            "₹" + Number(expense.amount).toLocaleString("en-IN");
 
+        amountCell.textContent =
+            "₹" + Number(expense.amount).toLocaleString("en-IN", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+
+        // Expense date
         const dateCell = document.createElement("td");
 
-        const date = expense.created_at
-            ? new Date(expense.created_at)
-            : null;
+        const expenseDate =
+            expense.expense_date || expense.created_at;
 
-        dateCell.textContent = date && !isNaN(date)
-            ? date.toLocaleDateString("en-IN")
-            : "-";
+        if (expenseDate) {
 
+            const dateOnly = String(expenseDate).split("T")[0];
+            const parts = dateOnly.split("-");
+
+            dateCell.textContent =
+                parts.length === 3
+                    ? `${parts[2]}/${parts[1]}/${parts[0]}`
+                    : "-";
+
+        } else {
+            dateCell.textContent = "-";
+        }
+
+        // Status
         const statusCell = document.createElement("td");
-
         const statusSpan = document.createElement("span");
 
-        statusSpan.className =
-            "status " + (expense.status || "Pending").toLowerCase();
+        const currentStatus = expense.status || "Pending";
 
-        statusSpan.textContent = expense.status || "Pending";
+        statusSpan.className =
+            "status " + currentStatus.toLowerCase();
+
+        statusSpan.textContent = currentStatus;
 
         statusCell.appendChild(statusSpan);
 
+        // Add cells to row
         row.append(
             employeeCell,
             titleCell,
@@ -149,34 +171,52 @@ function displayExpenses() {
     });
 }
 
-// Search functionality
+
+// SEARCH FUNCTIONALITY
+
 searchInput.addEventListener("input", displayExpenses);
 
-// Status filter functionality
+
+// STATUS FILTER
+
 statusFilter.addEventListener("change", displayExpenses);
 
-// Listen for new expenses and status changes
+
+// REALTIME UPDATES
+
 function enableRealtimeUpdates() {
 
     supabase
-        .channel('team-expense-updates')
+        .channel("team-expense-updates")
         .on(
-            'postgres_changes',
+            "postgres_changes",
             {
-                event: '*',
-                schema: 'public',
-                table: 'expenses'
+                event: "*",
+                schema: "public",
+                table: "expenses"
             },
             () => {
-                console.log("Expense data changed. Refreshing history...");
+
+                console.log(
+                    "Expense data changed. Refreshing history..."
+                );
+
                 loadExpenses();
             }
         )
-        .subscribe((status) => {
+        .subscribe(status => {
+
             console.log("Realtime status:", status);
+
+            if (status === "CHANNEL_ERROR") {
+                historyMessage.textContent =
+                    "Live updates unavailable. Refresh the page to see changes.";
+            }
         });
 }
 
-// Start the application
+
+// START APPLICATION
+
 loadExpenses();
 enableRealtimeUpdates();

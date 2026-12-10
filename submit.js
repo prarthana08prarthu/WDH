@@ -1,145 +1,242 @@
 
-const form = document.getElementById("expenseForm");
+import { supabase } from './supabase.js';
 
-const employeeName = document.getElementById("employeeName");
-const expenseTitle = document.getElementById("expenseTitle");
-const category = document.getElementById("category");
-const amount = document.getElementById("amount");
-const date = document.getElementById("date");
-const description = document.getElementById("description");
+// Get form elements
+const form = document.getElementById('expenseForm');
+const employeeName = document.getElementById('employeeName');
+const expenseTitle = document.getElementById('expenseTitle');
+const category = document.getElementById('category');
+const amount = document.getElementById('amount');
+const date = document.getElementById('date');
+const description = document.getElementById('description');
+const submitButton = form?.querySelector('button[type="submit"]');
+const toast = document.getElementById('toast');
 
-const today = new Date();
-const localToday = new Date(
-    today.getTime() - today.getTimezoneOffset() * 60000
-).toISOString().split("T")[0];
+// Check whether all required elements exist
+if (
+    !form || !employeeName || !expenseTitle ||
+    !category || !amount || !date ||
+    !description || !submitButton || !toast
+) {
+    throw new Error(
+        'Required form elements are missing. Check submit.html.'
+    );
+}
 
-date.max = localToday;
+// Get today's local date
+function getLocalDateString() {
+    const now = new Date();
+    const local = new Date(
+        now.getTime() - now.getTimezoneOffset() * 60000
+    );
 
-// Live expense preview
+    return local.toISOString().slice(0, 10);
+}
+
+const today = getLocalDateString();
+
+date.max = today;
+date.value = today;
+
+// -----------------------------
+// LIVE PREVIEW
+// -----------------------------
 
 function updatePreview() {
 
-    document.getElementById("previewName").textContent =
-        employeeName.value.trim() || "Your name";
+    document.getElementById('previewName').textContent =
+        employeeName.value.trim() || 'Your name';
 
-    document.getElementById("previewTitle").textContent =
-        expenseTitle.value.trim() || "Not entered yet";
+    document.getElementById('previewTitle').textContent =
+        expenseTitle.value.trim() || 'Not entered yet';
 
-    document.getElementById("previewCategory").textContent =
-        category.value || "Not selected";
+    document.getElementById('previewCategory').textContent =
+        category.value || 'Not selected';
 
-    document.getElementById("previewAmount").textContent =
-        "₹" + (Number(amount.value) > 0
-            ? Number(amount.value).toLocaleString("en-IN", {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            })
-            : "0.00");
+    const enteredAmount = Number(amount.value);
 
-    document.getElementById("previewDate").textContent =
+    document.getElementById('previewAmount').textContent =
+        '₹' + (
+            Number.isFinite(enteredAmount) && enteredAmount > 0
+                ? enteredAmount.toLocaleString('en-IN', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                })
+                : '0.00'
+        );
+
+    document.getElementById('previewDate').textContent =
         date.value
-            ? new Date(date.value + "T00:00:00").toLocaleDateString("en-IN")
-            : "Not selected";
+            ? new Date(date.value + 'T00:00:00')
+                .toLocaleDateString('en-IN')
+            : 'Not selected';
 
-    const icons = {
-        "Travel": "🚕",
-        "Food": "🍔",
-        "Accommodation": "🏨",
-        "Office Supplies": "📦",
-        "Entertainment": "🎟️",
-        "Other": "📋"
+    const categoryIcons = {
+        Travel: '🚕',
+        Food: '🍔',
+        Accommodation: '🏨',
+        'Office Supplies': '📦',
+        Entertainment: '🎟️',
+        Other: '📋'
     };
 
-    document.getElementById("previewCategoryIcon").textContent =
-        icons[category.value] || "📁";
+    document.getElementById('previewCategoryIcon').textContent =
+        categoryIcons[category.value] || '📁';
 
-    document.getElementById("charCount").textContent =
+    document.getElementById('charCount').textContent =
         description.value.length;
 }
 
-// Listen for changes
-
-[employeeName, expenseTitle, category, amount, date, description]
-.forEach(input => {
-    input.addEventListener("input", updatePreview);
-    input.addEventListener("change", updatePreview);
+// Update preview whenever fields change
+[
+    employeeName,
+    expenseTitle,
+    category,
+    amount,
+    date,
+    description
+].forEach((field) => {
+    field.addEventListener('input', updatePreview);
+    field.addEventListener('change', updatePreview);
 });
 
-// Clear individual error messages
+// -----------------------------
+// FORM VALIDATION
+// -----------------------------
 
 function clearErrors() {
-    document.querySelectorAll(".field-error").forEach(error => {
-        error.textContent = "";
+    document.querySelectorAll('.field-error').forEach((element) => {
+        element.textContent = '';
     });
 }
 
 function showError(id, message) {
-    document.getElementById(id).textContent = message;
+    const element = document.getElementById(id);
+
+    if (element) {
+        element.textContent = message;
+    }
 }
 
-// Form validation
+function validateForm() {
 
-form.addEventListener("submit", function(event) {
-
-    event.preventDefault();
     clearErrors();
 
     let valid = true;
 
     if (employeeName.value.trim().length < 2) {
-        showError("employeeError", "Enter a valid employee name.");
+        showError(
+            'employeeError',
+            'Enter a valid employee name.'
+        );
+
         valid = false;
     }
 
-    if (expenseTitle.value.trim() === "") {
-        showError("titleError", "Expense title is required.");
+    if (!expenseTitle.value.trim()) {
+        showError(
+            'titleError',
+            'Expense title is required.'
+        );
+
         valid = false;
     }
 
-    if (category.value === "") {
-        showError("categoryError", "Please select a category.");
+    if (!category.value) {
+        showError(
+            'categoryError',
+            'Please select a category.'
+        );
+
         valid = false;
     }
 
-    if (amount.value === "" ||
-        !Number.isFinite(Number(amount.value)) ||
-        Number(amount.value) <= 0) {
-        showError("amountError", "Enter an amount greater than zero.");
+    const numericAmount = Number(amount.value);
+
+    if (
+        !amount.value ||
+        !Number.isFinite(numericAmount) ||
+        numericAmount <= 0
+    ) {
+        showError(
+            'amountError',
+            'Enter an amount greater than zero.'
+        );
+
         valid = false;
     }
 
-    if (date.value === "") {
-        showError("dateError", "Please select an expense date.");
+    if (!date.value) {
+        showError(
+            'dateError',
+            'Please select an expense date.'
+        );
+
         valid = false;
-    } else if (date.value > localToday) {
-        showError("dateError", "Future dates are not allowed.");
+
+    } else if (date.value > today) {
+        showError(
+            'dateError',
+            'Future dates are not allowed.'
+        );
+
         valid = false;
     }
 
-    if (description.value.trim().length < 5) {
-        showError("descriptionError",
-            "Description must contain at least 5 characters.");
+    if (!description.value.trim()) {
+        showError(
+            'descriptionError',
+            'Please enter an expense description.'
+        );
+
         valid = false;
     }
 
     if (!valid) {
         const firstError = document.querySelector(
-            ".field-error:not(:empty)"
+            '.field-error:not(:empty)'
         );
 
-        if (firstError) {
-            firstError.parentElement.scrollIntoView({
-                behavior: "smooth",
-                block: "center"
-            });
-        }
+        firstError?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+        });
+    }
 
+    return valid;
+}
+
+// -----------------------------
+// SUCCESS MESSAGE
+// -----------------------------
+
+function showToast(message) {
+
+    toast.textContent = '✓ ' + message;
+
+    toast.classList.add('show');
+
+    window.setTimeout(() => {
+        toast.classList.remove('show');
+    }, 3500);
+}
+
+// -----------------------------
+// SUBMIT EXPENSE TO SUPABASE
+// -----------------------------
+
+form.addEventListener('submit', async (event) => {
+
+    event.preventDefault();
+
+    // Validate form
+    if (!validateForm()) {
         return;
     }
 
-    // Collect expense details
-
+    // Prepare expense information
     const expenseData = {
+<<<<<<< Updated upstream
     employee: employeeName.value.trim(),
     title: expenseTitle.value.trim(),
     category: category.value,
@@ -150,25 +247,80 @@ form.addEventListener("submit", function(event) {
 
 addExpense(expenseData);
     console.log("Expense Details:", expenseData);
+=======
+        employee_name: employeeName.value.trim(),
+        title: expenseTitle.value.trim(),
+        category: category.value,
+        amount: Number(amount.value),
+        expense_date: date.value,
+        description: description.value.trim(),
+        status: 'Pending'
+    };
 
-    // Show success notification
+    submitButton.disabled = true;
+>>>>>>> Stashed changes
 
-    const toast = document.getElementById("toast");
+    const originalButtonText = submitButton.textContent;
 
-    toast.classList.add("show");
+    submitButton.textContent = 'Submitting...';
 
-    setTimeout(() => {
-        toast.classList.remove("show");
-    }, 3500);
+    try {
 
-    // Reset form
+        // Insert expense into Supabase
+        const { data, error } = await supabase
+            .from('expenses')
+            .insert([expenseData])
+            .select();
 
-    form.reset();
-    clearErrors();
-    updatePreview();
+        if (error) {
+            throw error;
+        }
 
+        if (!data || data.length === 0) {
+            throw new Error(
+                'The database did not return the saved expense.'
+            );
+        }
+
+        console.log(
+            'Expense successfully saved:',
+            data[0]
+        );
+
+        // Show success message
+        showToast('Expense submitted successfully!');
+
+        // Reset form
+        form.reset();
+
+        // Set today's date again
+        date.value = today;
+
+        clearErrors();
+
+        updatePreview();
+
+    } catch (error) {
+
+        console.error(
+            'Supabase expense submission failed:',
+            error
+        );
+
+        alert(
+            'Unable to submit expense.\n\n' +
+            (error.message || 'Unknown error')
+        );
+
+    } finally {
+
+        submitButton.disabled = false;
+
+        submitButton.textContent = originalButtonText;
+    }
 });
 
 // Initial preview
-
 updatePreview();
+
+console.log('Expense submission system loaded successfully.');
