@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Submit Expense</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.form-panel {
+  max-width: 650px;
+  margin: 30px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 14px;
+}
+.form-panel label {
+  display: block;
+  margin: 15px 0 7px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.form-panel input, .form-panel select,
+.form-panel textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  font: inherit;
+}
+.form-panel button {
+  margin-top: 20px;
+  width: 100%;
+  padding: 13px;
+  background: #304fc2;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<div class="main-content" style="margin-left:0">
+  <h1>Submit New Expense</h1>
+  <p>Enter your business expense details below.</p>
+
+  <div class="form-panel">
+    <form id="expenseForm">
+      <label>Employee Name</label>
+      <input id="employee" required placeholder="Enter your name">
+
+      <label>Expense Title</label>
+      <input id="title" required placeholder="e.g. Office Travel">
+
+      <label>Category</label>
+      <select id="category" required>
+        <option value="">Select category</option>
+        <option>Travel</option>
+        <option>Food</option>
+        <option>Accommodation</option>
+        <option>Office Supplies</option>
+        <option>Other</option>
+      </select>
+
+      <label>Amount (₹)</label>
+      <input id="amount" type="number" min="1" step="0.01" required>
+
+      <label>Expense Date</label>
+      <input id="date" type="date" required>
+
+      <label>Description</label>
+      <textarea id="description" rows="3"
+        placeholder="Explain your expense"></textarea>
+
+      <button type="submit">Submit Expense</button>
+    </form>
+    <p id="message" role="status"></p>
+    <a href="index.html">← Back to Dashboard</a>
+  </div>
+</div>
+
+<script>
+document.getElementById("expenseForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const expenses = JSON.parse(localStorage.getItem("expenses") || "[]");
+
+  const expense = {
+    id: Date.now(),
+    employee: document.getElementById("employee").value.trim(),
+    title: document.getElementById("title").value.trim(),
+    category: document.getElementById("category").value,
+    amount: Number(document.getElementById("amount").value),
+    date: document.getElementById("date").value,
+    description: document.getElementById("description").value.trim(),
+    status: "Pending"
+  };
+
+  expenses.push(expense);
+  localStorage.setItem("expenses", JSON.stringify(expenses));
+
+  document.getElementById("message").textContent =
+    "Expense submitted successfully!";
+
+  document.getElementById("expenseForm").reset();
+});
+</script>
+</body>
+</html>

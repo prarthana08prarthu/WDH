@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpenseFlow | Reimbursement Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>ExpenseFlow</h2>
+    <p class="subtitle">EMPLOYEE PORTAL</p>
+
+    <a href="#" class="active">📊 Dashboard</a>
+    <a href="submit.html">➕ Submit Expense</a>
+    <a href="history.html">📋 Expense History</a>
+    <a href="approval.html">✔ Approvals</a>
+
+    <div class="sidebar-bottom">
+        <p>Expense Management System</p>
+        <small>Version 1.0</small>
+    </div>
+</div>
+
+<div class="main-content">
+
+    <header>
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome back! Here's your expense overview.</p>
+        </div>
+        <div class="profile">
+            <span>👤</span>
+            <div>
+                <strong>Employee</strong>
+                <small>Employee Portal</small>
+            </div>
+        </div>
+    </header>
+
+    <section class="welcome">
+        <div>
+            <h2>Manage Your Expenses Easily</h2>
+            <p>Submit, monitor and track your business expenses in one place.</p>
+        </div>
+        <a href="submit.html" class="primary-btn">+ Submit New Expense</a>
+    </section>
+
+    <h2 class="section-title">Expense Overview</h2>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <div class="stat-icon blue">₹</div>
+            <p>Total Expenses</p>
+            <h2 id="totalExpenses">₹0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon orange">⏳</div>
+            <p>Pending Requests</p>
+            <h2 id="pendingCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green">✔</div>
+            <p>Approved Requests</p>
+            <h2 id="approvedCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon red">✖</div>
+            <p>Rejected Requests</p>
+            <h2 id="rejectedCount">0</h2>
+        </div>
+
+    </section>
+
+    <section class="bottom-section">
+
+        <div class="panel">
+            <h3>Recent Expenses</h3>
+            <p class="muted">Your latest reimbursement requests</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Expense</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentExpenses">
+                        <tr>
+                            <td colspan="4" class="empty">
+                                No expenses submitted yet.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <a href="history.html" class="view-link">View All Expenses →</a>
+        </div>
+
+        <div class="panel quick-panel">
+            <h3>Quick Actions</h3>
+            <a href="submit.html">➕ Submit an Expense</a>
+            <a href="history.html">📋 View Expense History</a>
+            <a href="approval.html">✔ Manage Approvals</a>
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 ExpenseFlow | Expense Reimbursement System
+    </footer>
+
+</div>
+
+</body>
+</html>
